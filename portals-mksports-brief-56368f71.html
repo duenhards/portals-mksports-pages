@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于 MK体育 · 站点介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f5f6f8;
+            color: #1e2024;
+            line-height: 1.7;
+        }
+        .hero {
+            background: linear-gradient(135deg, #0b141f 0%, #16232e 100%);
+            padding: 3.5rem 1.5rem 3rem;
+            text-align: center;
+            color: #eef2f5;
+            border-bottom: 1px solid #2e3c48;
+        }
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 0.65rem;
+        }
+        .hero p {
+            max-width: 640px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            color: #c7d2db;
+            font-weight: 350;
+        }
+        .container {
+            max-width: 840px;
+            margin: 0 auto;
+            padding: 2.2rem 1.5rem 4rem;
+        }
+        .intro-block {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 2rem 2.2rem;
+            margin-bottom: 2.2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e6eaef;
+        }
+        .intro-block h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: #16232e;
+            border-left: 4px solid #306c9e;
+            padding-left: 0.9rem;
+        }
+        .intro-block p {
+            margin-bottom: 1.2rem;
+            color: #2d3744;
+        }
+        .highlight-link {
+            color: #1e6fa0;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid transparent;
+            transition: border-bottom 0.2s, color 0.2s;
+        }
+        .highlight-link:hover {
+            color: #0b4b73;
+            border-bottom: 1px solid #1e6fa0;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 1.8rem 0 1.2rem;
+        }
+        .feature-item {
+            background: #f9fafc;
+            padding: 1.3rem 1.3rem 1.1rem;
+            border-radius: 14px;
+            border: 1px solid #e2e8f0;
+        }
+        .feature-item h3 {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 0.4rem;
+            color: #1a2b3a;
+        }
+        .feature-item p {
+            font-size: 0.95rem;
+            color: #3b4a58;
+            margin-bottom: 0;
+        }
+        .quote-card {
+            background: #eef3f9;
+            border-left: 5px solid #306c9e;
+            margin: 1.8rem 0 1.8rem;
+            padding: 1.2rem 1.8rem;
+            border-radius: 0 12px 12px 0;
+        }
+        .quote-card p {
+            font-style: normal;
+            color: #1f2a38;
+            margin-bottom: 0.2rem;
+        }
+        .quote-card .ref {
+            font-size: 0.9rem;
+            color: #586c7d;
+            margin-top: 0.3rem;
+        }
+        .faq-summary {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 2rem 2.2rem;
+            margin-bottom: 2.2rem;
+            border: 1px solid #e6eaef;
+        }
+        .faq-summary h2 {
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin-bottom: 1.2rem;
+            color: #16232e;
+        }
+        .faq-item {
+            margin-bottom: 1.2rem;
+            border-bottom: 1px dashed #d2dbe6;
+            padding-bottom: 1rem;
+        }
+        .faq-item:last-of-type {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        .faq-item strong {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.2rem;
+            color: #1f3a4e;
+        }
+        .faq-item p {
+            color: #384a5a;
+            margin-bottom: 0;
+        }
+        .access-sentence {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 1.8rem 2.2rem;
+            border: 1px solid #e6eaef;
+            text-align: center;
+        }
+        .access-sentence p {
+            font-size: 1.1rem;
+            color: #1f2c3a;
+        }
+        .access-sentence .highlight-link {
+            font-size: 1.1rem;
+        }
+        .footer-note {
+            text-align: center;
+            color: #6d7e8f;
+            border-top: 1px solid #dae0e8;
+            padding-top: 2rem;
+            margin-top: 2.5rem;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 640px) {
+            .hero h1 { font-size: 1.9rem; }
+            .hero { padding: 2.8rem 1rem 2.2rem; }
+            .container { padding: 1.5rem 1rem 3rem; }
+            .intro-block, .faq-summary, .access-sentence { padding: 1.5rem; }
+            .feature-grid { grid-template-columns: 1fr; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<section class="hero">
+    <h1>MK体育 · 站点说明</h1>
+    <p>一份整理过的介绍，帮助你了解这个平台的基本背景与主要方向</p>
+</section>
+
+<div class="container">
+
+    <div class="intro-block">
+        <h2>关于 MK体育</h2>
+        <p><a href="https://portals-mksports.com" class="highlight-link">MK体育</a> 是一个以体育资讯与赛事信息整合为核心的在线平台。站点主要围绕主流体育项目提供赛程、队伍数据以及相关背景内容，旨在为体育爱好者提供结构化的信息参考。平台并不直接提供直播或博彩服务，而是专注于内容的整理与呈现。</p>
+        <p>网站整体采用较为简洁的布局，信息分类清晰，用户可以快速定位到不同联赛或专题页面。对于希望查阅比赛安排、队伍近况或历史数据的用户来说，这里是一个可以持续关注的资源入口。</p>
+    </div>
+
+    <div class="intro-block">
+        <h2>内容特点与信息来源</h2>
+        <p>平台内容覆盖足球、篮球、网球、电竞等多个常见体育类别，每个类别下按照联赛或赛事阶段进行组织。数据部分主要来自公开赛事统计与官方发布，同时辅以编辑团队的整理汇总，确保基础信息相对可靠。</p>
+        <div class="feature-grid">
+            <div class="feature-item">
+                <h3>多赛事覆盖</h3>
+                <p>从五大联赛到主流杯赛，从NBA到电子竞技锦标赛，内容跨度较广，满足不同观赛习惯的用户。</p>
+            </div>
+            <div class="feature-item">
+                <h3>信息结构化</h3>
+                <p>赛程、积分、交锋记录等模块独立呈现，便于快速查阅，减少信息干扰。</p>
+            </div>
+        </div>
+        <div class="quote-card">
+            <p>站点本身不生产原始比赛信号，所有内容均以信息整合与展示为主。建议用户结合官方渠道交叉核对关键赛事信息。</p>
+            <div class="ref">—— 站点说明页摘录</div>
+        </div>
+    </div>
+
+    <div class="faq-summary">
+        <h2>常见疑问简述</h2>
+        <div class="faq-item">
+            <strong>MK体育 是否需要注册才能浏览？</strong>
+            <p>大部分内容无需注册即可直接查看，包括赛程、数据列表等基础页面。部分互动或个性化功能可能需要创建账号，但浏览信息本身没有门槛。</p>
+        </div>
+        <div class="faq-item">
+            <strong>内容更新的频率如何？</strong>
+            <p>赛程与比分类信息通常会在比赛日前后保持同步更新，队伍数据及历史记录则为定期维护。具体更新节奏视赛事季节而定。</p>
+        </div>
+        <div class="faq-item">
+            <strong>移动端适配情况如何？</strong>
+            <p>页面采用了响应式设计，在手机与平板设备上均可正常阅读和导航，菜单与信息模块会根据屏幕尺寸自动调整。</p>
+        </div>
+    </div>
+
+    <div class="access-sentence">
+        <p>如果你希望进一步了解具体的赛事安排或队伍数据，可以前往 <a href="https://portals-mksports.com" class="highlight-link">MK体育</a> 浏览。站点持续维护，内容也会根据赛季进展逐步补充。</p>
+    </div>
+
+    <div class="footer-note">
+        MK体育 · 信息参考页面 &nbsp;|&nbsp; 仅供了解与说明
+    </div>
+</div>
+
+</body>
+</html>
