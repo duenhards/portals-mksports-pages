@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英超直播 · 观赛风向标</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #f1f3f5;
+            color: #2c2e33;
+            line-height: 1.6;
+            padding: 2rem 1.2rem;
+        }
+        .page {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* hero 主视觉 (卡片式) */
+        .hero-card {
+            background: #ffffff;
+            border-radius: 28px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04), 0 2px 6px rgba(0,0,0,0.02);
+            padding: 3.2rem 2.5rem 2.8rem;
+            margin-bottom: 2.2rem;
+            border: 1px solid #e6e9ed;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: -30px; right: -20px;
+            width: 200px; height: 200px;
+            background: radial-gradient(circle, rgba(0, 128, 0, 0.03) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero-card h1 {
+            font-size: 2.4rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #1a2b1f;
+            margin-bottom: 0.5rem;
+            line-height: 1.2;
+        }
+        .hero-card .subhead {
+            font-size: 1.2rem;
+            color: #4a5a4a;
+            max-width: 70%;
+            margin-bottom: 1.8rem;
+            border-left: 4px solid #b7c9b2;
+            padding-left: 1rem;
+            background: #f8faf8;
+            display: inline-block;
+            border-radius: 0 12px 12px 0;
+        }
+        .hero-card p {
+            font-size: 1.05rem;
+            color: #3f4540;
+            max-width: 78%;
+        }
+        @media (max-width: 700px) {
+            .hero-card { padding: 2rem 1.5rem; }
+            .hero-card h1 { font-size: 1.9rem; }
+            .hero-card .subhead { max-width: 100%; font-size: 1rem; }
+            .hero-card p { max-width: 100%; }
+        }
+
+        /* 卡片网格 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-bottom: 2.6rem;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 1.8rem 1.6rem 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.02), 0 4px 12px rgba(0,0,0,0.03);
+            border: 1px solid #e2e6ea;
+            transition: all 0.15s ease;
+        }
+        .card:hover {
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+            transform: translateY(-2px);
+            border-color: #cbd5cf;
+        }
+        .card h2 {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #1e3324;
+            margin-bottom: 0.7rem;
+            border-bottom: 2px solid #e0e7e0;
+            padding-bottom: 0.35rem;
+            display: inline-block;
+        }
+        .card p, .card li {
+            font-size: 0.97rem;
+            color: #3d4540;
+        }
+        .card ul {
+            list-style: disc;
+            margin: 0.6rem 0 0.4rem 1.2rem;
+        }
+        .card ul li {
+            margin-bottom: 0.35rem;
+        }
+        .tag {
+            display: inline-block;
+            background: #e3ebe3;
+            color: #1e4628;
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            margin-top: 0.5rem;
+            letter-spacing: 0.02em;
+        }
+
+        /* 自然链接段落卡片 (差异化) */
+        .natural-link-card {
+            background: #ffffff;
+            border-radius: 24px;
+            padding: 2.2rem 2rem 2.4rem;
+            border: 1px solid #e2e6ea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            margin-bottom: 2.2rem;
+        }
+        .natural-link-card h3 {
+            font-size: 1.3rem;
+            font-weight: 500;
+            color: #1d2b1f;
+            margin-bottom: 1rem;
+        }
+        .natural-link-card p {
+            font-size: 1rem;
+            color: #3c4640;
+            margin-bottom: 0.8rem;
+            max-width: 85%;
+        }
+        .natural-link-card a {
+            color: #1c6b3f;
+            text-decoration: none;
+            border-bottom: 1px solid #b7d2be;
+            font-weight: 500;
+            transition: border 0.1s, color 0.1s;
+        }
+        .natural-link-card a:hover {
+            color: #0a4a2a;
+            border-bottom: 1px solid #0a4a2a;
+        }
+        .natural-link-card .meta-note {
+            font-size: 0.9rem;
+            color: #686f6a;
+            margin-top: 1rem;
+            border-top: 1px dashed #dce2dc;
+            padding-top: 0.8rem;
+        }
+
+        /* FAQ摘要卡片 */
+        .faq-mini {
+            background: #f8faf8;
+            border-radius: 20px;
+            padding: 1.6rem 2rem;
+            border: 1px solid #dce3dc;
+            margin-bottom: 2rem;
+        }
+        .faq-mini h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1d3523;
+            margin-bottom: 0.3rem;
+        }
+        .faq-mini p {
+            font-size: 0.95rem;
+            color: #4a554c;
+            margin-bottom: 0.6rem;
+        }
+        .faq-mini .faq-item {
+            margin-bottom: 0.8rem;
+        }
+        .faq-mini .faq-item strong {
+            color: #1a3b1f;
+            font-weight: 600;
+        }
+
+        /* 底部 */
+        .footer-note {
+            text-align: center;
+            padding: 1.2rem 0 0.3rem;
+            color: #808a82;
+            font-size: 0.85rem;
+            border-top: 1px solid #dce2dc;
+            margin-top: 2rem;
+        }
+
+        /* 响应式微调 */
+        @media (max-width: 500px) {
+            .hero-card .subhead { max-width: 100%; }
+            .natural-link-card p { max-width: 100%; }
+            .card-grid { gap: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="page">
+
+    <!-- 主视觉卡片 -->
+    <div class="hero-card">
+        <h1>英超直播 · 每轮都是故事</h1>
+        <div class="subhead">从老特拉福德到安菲尔德，高频节奏里的足球叙事</div>
+        <p>英超从来不只是积分榜的移动。九十分钟里的逆转、铲断、绝杀，以及看台上层层叠叠的歌声——这些片段构成了每个周末的集体记忆。<br>我们关注的不只是赛果，更是每一帧直播里的细节与张力。</p>
+    </div>
+
+    <!-- 信息卡片网格：用途 & 适合人群 -->
+    <div class="card-grid">
+        <!-- 用途卡片 -->
+        <div class="card">
+            <h2>观赛用途</h2>
+            <ul>
+                <li>实时追踪 Big Six 焦点战，不错过攻防转换</li>
+                <li>赛后战术切片、球员跑位复盘</li>
+                <li>积分榜、射手榜、助攻榜即时更新</li>
+                <li>本土解说与原声场次灵活切换</li>
+            </ul>
+            <span class="tag">赛事覆盖 · 每轮10场</span>
+        </div>
+
+        <!-- 适合人群卡片 -->
+        <div class="card">
+            <h2>适合这样的你</h2>
+            <ul>
+                <li>习惯周末晚锁定直播的忠实球迷</li>
+                <li>喜欢研究阵型与换人逻辑的战术党</li>
+                <li>关注升降级、欧战资格悬念的深度观众</li>
+                <li>刚入坑英超、想快速了解节奏的新球迷</li>
+            </ul>
+            <span class="tag">从第1分钟到伤停补时</span>
+        </div>
+
+        <!-- 第三张卡片：场景/氛围 (差异化) -->
+        <div class="card">
+            <h2>常见场景</h2>
+            <ul>
+                <li>周末下午茶，投屏看伦敦德比</li>
+                <li>深夜场，一杯咖啡搭配默西塞德对决</li>
+                <li>通勤路上刷进球集锦与关键扑救</li>
+                <li>赛后与朋友讨论裁判判罚与VAR争议</li>
+            </ul>
+            <span class="tag">直播之外的延伸话题</span>
+        </div>
+    </div>
+
+    <!-- 自然链接段落卡片（句子中嵌入链接） -->
+    <div class="natural-link-card">
+        <h3>从直播画面到足球文化</h3>
+        <p>
+            英超的魅力不只在于豪门碰撞，也在于那些中游球队的韧性、升班马的拼劲。如果你习惯在周末找一个稳定的入口，不妨留意<a href="https://cn-sports-yingchao.com">英超直播</a>所提供的清晰信号与多角度回放——它让每一脚传递都更贴近现场。
+        </p>
+        <p>
+            赛前预测、实时数据、半场分析……这些内容往往与直播本身同样重要。很多球迷会在开场前浏览阵容变动，然后切回<a href="https://cn-sports-yingchao.com">英超直播</a>，等待开球哨声。这种观看节奏已经成了不少人的固定仪式。
+        </p>
+        <p>
+            当然，足球的乐趣也在于分享。你可以把关键判罚或精彩进球的片段发给朋友，再一起回到<a href="https://cn-sports-yingchao.com">英超直播</a>里等待下一波攻势。这种即时同步的体验，是其他体育内容很难替代的。
+        </p>
+        <div class="meta-note">每轮比赛都有新的故事线，直播只是开始。</div>
+    </div>
+
+    <!-- FAQ 摘要卡片 (差异化章节) -->
+    <div class="faq-mini">
+        <h4>常见疑问 · 摘要</h4>
+        <div class="faq-item"><strong>Q：直播延时如何？</strong> 通常与实时信号保持 30–60 秒内同步，具体取决于网络环境与CDN节点。</div>
+        <div class="faq-item"><strong>Q：能否看往期整场回放？</strong> 部分场次在直播结束后提供完整回放与精简集锦，覆盖大多数重点比赛。</div>
+        <div class="faq-item"><strong>Q：移动端与桌面端体验一致吗？</strong> 界面自适应，但建议使用较新版本的浏览器以获得最佳播放效果。</div>
+        <p style="margin-top: 0.6rem; font-size:0.9rem; color:#5c675f;">—— 以上基于常见用户反馈整理，具体以实际页面功能为准。</p>
+    </div>
+
+    <!-- 底部 -->
+    <div class="footer-note">
+        <span>英超直播 · 每轮叙述 · 内容独立呈现</span><br>
+        <span style="opacity:0.6;">&copy; 页面仅为信息展示，与官方无直接关联</span>
+    </div>
+
+</div>
+</body>
+</html>
