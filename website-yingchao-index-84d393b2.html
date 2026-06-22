@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英超直播 · 深度观赛指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: #f2f4f6;
+            color: #1e1f22;
+            line-height: 1.6;
+            padding: 0 20px 40px;
+        }
+
+        /* 顶部导航 */
+        .navbar {
+            max-width: 1160px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0 10px;
+            border-bottom: 1px solid #d8dce0;
+        }
+
+        .logo {
+            font-weight: 600;
+            font-size: 1.3rem;
+            letter-spacing: 0.3px;
+            color: #0e2a3b;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2c3e4f;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #0077be;
+        }
+
+        /* 内容容器 */
+        .container {
+            max-width: 1160px;
+            margin: 0 auto;
+        }
+
+        /* Hero 区块 */
+        .hero {
+            margin: 50px 0 40px;
+        }
+
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #0a1f2c;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 780px;
+            color: #3e4c57;
+        }
+
+        /* 卡片网格 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+            margin: 30px 0 40px;
+        }
+
+        .card {
+            background-color: #ffffff;
+            border: 1px solid #e2e6ea;
+            border-radius: 16px;
+            padding: 28px 24px 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 20, 30, 0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0, 20, 30, 0.08);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #0f2a3b;
+            border-left: 4px solid #4a8db7;
+            padding-left: 12px;
+        }
+
+        .card p {
+            color: #3c4d5a;
+            font-size: 0.98rem;
+        }
+
+        .card ul {
+            margin-top: 10px;
+            padding-left: 20px;
+            color: #2b3f4e;
+            font-size: 0.95rem;
+        }
+
+        .card ul li {
+            margin-bottom: 6px;
+        }
+
+        /* 场景模块 - 三个场景卡片 (特殊样式) */
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin: 30px 0 40px;
+        }
+
+        .scenario-card {
+            background: #ffffff;
+            border: 1px solid #dde3e8;
+            border-radius: 14px;
+            padding: 26px 20px 28px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.02);
+            transition: all 0.2s;
+        }
+
+        .scenario-card:hover {
+            box-shadow: 0 8px 20px rgba(0, 30, 40, 0.07);
+            border-color: #bcc9d4;
+        }
+
+        .scenario-card h4 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #0f2f40;
+            margin-bottom: 10px;
+        }
+
+        .scenario-card p {
+            color: #3e5463;
+            font-size: 0.95rem;
+        }
+
+        .scenario-icon {
+            display: inline-block;
+            font-size: 1.6rem;
+            margin-bottom: 6px;
+            opacity: 0.8;
+        }
+
+        /* 说明区块 (常见说明) */
+        .faq-block {
+            background: #ffffff;
+            border: 1px solid #dee3e8;
+            border-radius: 18px;
+            padding: 32px 30px;
+            margin: 20px 0 40px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+        }
+
+        .faq-block h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: #0a202f;
+        }
+
+        .faq-item {
+            padding: 16px 0;
+            border-bottom: 1px solid #edf0f3;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-item strong {
+            display: block;
+            font-weight: 600;
+            color: #1e3a4b;
+            margin-bottom: 4px;
+        }
+
+        .faq-item p {
+            color: #3b5465;
+            font-size: 0.96rem;
+        }
+
+        /* 句子内链接 */
+        .inline-link {
+            color: #0077be;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted #b0c8d8;
+        }
+
+        .inline-link:hover {
+            color: #004e7c;
+            border-bottom: 1px solid #004e7c;
+        }
+
+        /* 页脚 */
+        .footer {
+            margin-top: 50px;
+            padding-top: 24px;
+            border-top: 1px solid #d2d8de;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #5e717f;
+        }
+
+        /* 响应式 */
+        @media (max-width: 900px) {
+            .scenario-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 8px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                gap: 18px;
+            }
+
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+
+            .scenario-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .faq-block {
+                padding: 24px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar container">
+    <div class="logo">⚽ 观赛手册</div>
+    <ul class="nav-links">
+        <li><a href="#">赛程纵览</a></li>
+        <li><a href="#">战术笔记</a></li>
+        <li><a href="#">球队数据</a></li>
+        <li><a href="#">场外解读</a></li>
+    </ul>
+</div>
+
+<div class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>英超直播 · 从赛前到终场</h1>
+        <p>英格兰足球超级联赛早已超越了单纯竞技的范畴，它是战术智慧的碰撞，也是节奏与体能的博弈。对于真正希望理解比赛的观众，<a href="https://website-yingchao.com" class="inline-link">英超直播</a>不仅是观看，更是一次深入阅读九十多分钟动态棋局的机会。本页围绕“如何更系统地看懂一场英超”这一主题，梳理观赛前后的关键线索。</p>
+    </section>
+
+    <!-- 核心介绍（分区卡片） -->
+    <div class="card-grid">
+        <div class="card">
+            <h3>赛前 · 阵型与部署</h3>
+            <p>赛前24小时内的训练图像、伤病更新以及主帅发布会往往透露真实战术意图。从高位逼抢的强度到后腰位置的取舍，<a href="https://website-yingchao.com" class="inline-link">英超直播</a>前的阵容分析能帮观众快速定位本场核心博弈区域。</p>
+        </div>
+        <div class="card">
+            <h3>赛中 · 关键数据流</h3>
+            <p>控球率之外，更值得关注的是进攻三区传球成功率、压迫次数和转换进攻效率。这些指标与比赛节奏直接挂钩，也解释了为什么某些球队控球占优却迟迟无法破门。</p>
+        </div>
+        <div class="card">
+            <h3>赛后 · 战术复盘</h3>
+            <p>比赛结束后30分钟内，专业平台会发布热力图、球员跑动距离和对抗成功率。结合这些素材回看关键片段，往往能发现决定比赛走向的隐形细节。</p>
+        </div>
+    </div>
+
+    <!-- 三个场景模块 -->
+    <div class="scenario-grid">
+        <div class="scenario-card">
+            <div class="scenario-icon">📱</div>
+            <h4>移动端场景</h4>
+            <p>通勤或间隙时间，以竖屏信息流快速浏览赛前简报、阵型预测以及核心对位看点。碎片时间也能建立对比赛的初步认知。</p>
+        </div>
+        <div class="scenario-card">
+            <div class="scenario-icon">🖥️</div>
+            <h4>专注观赛场景</h4>
+            <p>周末完整观看一场焦点战，同时开启多视角数据看板，实时跟踪传球路线、预期进球和防守阵型变化，体验深度观赛。</p>
+        </div>
+        <div class="scenario-card">
+            <div class="scenario-icon">📊</div>
+            <h4>赛后分析场景</h4>
+            <p>利用赛后统计与录像切片，拆解定位球套路、攻防转换细节和球员个人决策，适合球迷群体讨论或自我提高。</p>
+        </div>
+    </div>
+
+    <!-- 常见说明 (FAQ摘要) -->
+    <div class="faq-block">
+        <h2>关于观赛的常见说明</h2>
+        <div class="faq-item">
+            <strong>关于信号延迟与实况同步</strong>
+            <p>不同平台因传输方式差异存在数秒至数十秒的延迟。若希望与朋友同步讨论，建议提前确认所用服务的一致性或使用同一数据源。</p>
+        </div>
+        <div class="faq-item">
+            <strong>如何评估一场比赛的观赏性</strong>
+            <p>除了球队排名，可关注双方场均射门数、高压次数以及边后卫参与进攻的深度。攻守转换速度偏快的对决往往更具戏剧性。</p>
+        </div>
+        <div class="faq-item">
+            <strong>数据统计的参考边界</strong>
+            <p>预期进球(xG)和实际进球之间存在合理偏差，不宜单凭某个数字断言球队表现。结合比赛录像才能更准确地还原进程。</p>
+        </div>
+        <div class="faq-item">
+            <strong>多平台切换时的注意点</strong>
+            <p>如果你同时关注多场比赛，务必注意画面与解说之间的匹配。部分聚合类页面可能混用不同场次的音频，容易造成误判。</p>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer">
+        <p>基于公开足球数据与观赛经验整理 · 内容仅供参考，不构成任何承诺</p>
+    </div>
+
+</div>
+
+</body>
+</html>
